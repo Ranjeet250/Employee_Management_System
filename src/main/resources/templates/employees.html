@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employees</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <p class="eyebrow">EMPLOYEE DIRECTORY</p>
+            <h1>Team Members</h1>
+        </div>
+        <a class="button primary" th:href="@{/employees/new}">+ Add Employee</a>
+    </header>
+
+    <main class="card">
+        <div th:if="${#lists.isEmpty(employees)}" class="empty-state">
+            <p>No employees yet.</p>
+            <a th:href="@{/employees/new}">Add the first employee</a>
+        </div>
+        <div th:unless="${#lists.isEmpty(employees)}" class="table-wrap">
+            <table>
+                <thead>
+                <tr><th>Name</th><th>Email</th><th>Department</th><th>Position</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="employee : ${employees}">
+                    <td><strong th:text="${employee.name}"></strong></td>
+                    <td th:text="${employee.email}"></td>
+                    <td><span class="badge" th:text="${employee.department}"></span></td>
+                    <td th:text="${employee.position}"></td>
+                    <td class="actions">
+                        <a class="button small" th:href="@{/employees/{id}/edit(id=${employee.id})}">Edit</a>
+                        <form th:action="@{/employees/{id}/delete(id=${employee.id})}" method="post" onsubmit="return confirm('Delete this employee?')">
+                            <button class="button small danger" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+</body>
+</html>

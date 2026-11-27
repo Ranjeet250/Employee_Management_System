@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${employee.id == null ? 'Add Employee' : 'Edit Employee'}"></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container narrow">
+    <a class="back" th:href="@{/}">← Back to employees</a>
+    <main class="card form-card">
+        <p class="eyebrow" th:text="${employee.id == null ? 'NEW RECORD' : 'UPDATE RECORD'}"></p>
+        <h1 th:text="${employee.id == null ? 'Add Employee' : 'Edit Employee'}"></h1>
+
+        <form th:action="${employee.id == null ? '/employees' : '/employees/' + employee.id}" th:object="${employee}" method="post">
+            <div class="field">
+                <label for="name">Full name</label>
+                <input id="name" th:field="*{name}" placeholder="e.g. Alex Morgan">
+                <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </div>
+            <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" type="email" th:field="*{email}" placeholder="alex@example.com">
+                <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+            </div>
+            <div class="field-grid">
+                <div class="field">
+                    <label for="department">Department</label>
+                    <input id="department" th:field="*{department}" placeholder="Engineering">
+                    <span class="error" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></span>
+                </div>
+                <div class="field">
+                    <label for="position">Position</label>
+                    <input id="position" th:field="*{position}" placeholder="Software Engineer">
+                    <span class="error" th:if="${#fields.hasErrors('position')}" th:errors="*{position}"></span>
+                </div>
+            </div>
+            <button class="button primary full" type="submit" th:text="${employee.id == null ? 'Create Employee' : 'Save Changes'}"></button>
+        </form>
+    </main>
+</div>
+</body>
+</html>
